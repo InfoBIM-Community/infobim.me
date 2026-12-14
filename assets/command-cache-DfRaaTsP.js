@@ -1,0 +1,1 @@
+function e(e,n){return t(`${n.path}\u0000${n.cwd??``}\u0000${e.join(`\0`)}`)}function t(e){let t=2166136261;for(let n=0;n<e.length;n+=1)t^=e.charCodeAt(n),t=Math.imul(t,16777619);return(t>>>0).toString(16).padStart(8,`0`)}var n=new class{answers=new Map;get(e){return this.answers.get(e)}set(e,t){this.answers.set(e,t)}clear(){this.answers.clear()}};export{e as n,n as t};

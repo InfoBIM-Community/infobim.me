@@ -1,0 +1,1 @@
+var e=class extends Error{constructor(){super(`The IFC element has no GlobalId.`),this.name=`IfcElementWithoutGlobalIdError`}},t=class extends Error{constructor(){super(`There is no IFC element at the double click.`),this.name=`NoIfcElementAtClickError`}};export{e as n,t};

@@ -1,0 +1,1 @@
+var e=e=>e.group?`${e.group}.${e.name}`:e.name;export{e as t};

@@ -1,0 +1,1 @@
+function e(e,t){let n=n=>new Intl.DateTimeFormat(t,n).format(e);return{weekday:n({weekday:`long`}),day:n({day:`numeric`}),month:n({month:`long`}),year:n({year:`numeric`})}}export{e as t};

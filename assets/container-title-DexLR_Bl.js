@@ -1,0 +1,1 @@
+function e(e){let t=e.inspect.content.title?.trim();if(!t)throw Error(`The inspection of the container ${e.name} carries no title.`);return t}export{e as t};

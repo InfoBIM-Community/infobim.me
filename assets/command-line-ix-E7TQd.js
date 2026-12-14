@@ -1,0 +1,1 @@
+function e(e){let t=[],n=``,r=null,i=!1;for(let a of e)r?a===r?r=null:n+=a:a===`"`||a===`'`?(r=a,i=!0):/\s/.test(a)?((i||n)&&t.push(n),n=``,i=!1):n+=a;if(r)throw Error(`The command has an unclosed quote.`);return(i||n)&&t.push(n),t}export{e as t};

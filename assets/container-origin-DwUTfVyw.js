@@ -1,0 +1,1 @@
+var e=Object.assign({}),t=new WeakMap;function n(n,r){for(let i of Object.values(e)){let e=i.originOf(n,r);if(e){t.set(r,e);return}}throw Error(`No addon brings the files of the project ${n}.`)}function r(e){return t.get(e)}export{n,r as t};

@@ -1,0 +1,1 @@
+var e=0;function t(){e+=1}function n(){if(e===0)throw Error(`The Home tab was closed, and it was not open.`);--e}function r(){return e>0}export{t as n,r,n as t};

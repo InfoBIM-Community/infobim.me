@@ -1,0 +1,1 @@
+var e=e=>{let t=e.trim();if(!t)throw Error(`The name of the project cannot be empty: it is the title the project is opened by.`);if(t.includes(`,`))throw Error(`The name of the project cannot have a comma: it is the title of the project, and the command that changes it takes its assignments separated by commas.`);return t};export{e as t};

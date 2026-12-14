@@ -1,0 +1,1 @@
+var e=e=>typeof e==`object`&&!!e&&!Array.isArray(e),t=e=>typeof e==`string`?e:``;function n(n){let r=e(n)&&e(n.content)?n.content.comments:void 0;return Array.isArray(r)?r.flatMap(n=>!e(n)||!t(n.global_id)?[]:[{id:t(n.global_id),text:t(n.text),author:t(n.author).trim(),createdAt:t(n.created_at),replyOf:t(n.reply_of)}]):null}export{n as t};

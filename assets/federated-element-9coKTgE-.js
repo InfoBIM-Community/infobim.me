@@ -1,0 +1,1 @@
+var e=e=>`.__infobim__/payload/federated/${e}.ifc`,t=e=>e.startsWith(`federated:`)?e.slice(10):null;export{e as n,t};

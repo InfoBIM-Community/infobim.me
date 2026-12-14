@@ -1,0 +1,1 @@
+var e=`(max-width: 768px)`;function t(){return window.matchMedia(e).matches}function n(t){let n=window.matchMedia(e);return n.addEventListener(`change`,t),()=>n.removeEventListener(`change`,t)}function r(e,n){e.addEventListener(`click`,()=>{t()&&n()}),e.addEventListener(`dblclick`,()=>{t()||n()})}export{r as n,n as r,t};
