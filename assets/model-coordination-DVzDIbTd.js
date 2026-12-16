@@ -1,0 +1,1 @@
+export{t as default}from"./model-coordination-DQaM0G4l.js";
