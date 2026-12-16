@@ -1,1 +1,0 @@
-import{r as e}from"./i18n-UwNX0oX0.js";function t(){return{"Accept-Language":e(),"X-Time-Zone":Intl.DateTimeFormat().resolvedOptions().timeZone}}export{t};

@@ -1,1 +1,0 @@
-export{t as default}from"./annotations-BCo3bLZp.js";
