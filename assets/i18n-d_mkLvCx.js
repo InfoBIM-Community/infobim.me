@@ -1,0 +1,1 @@
+export{r as getLocale,i as onLocaleChange}from"./i18n-CnK1CBi4.js";

@@ -1,0 +1,79 @@
+const __vite__mapDeps=(i,m=__vite__mapDeps,d=(m.f||(m.f=["assets/dwg_tab_opened-PtgMmjrG.js","assets/event-bus-CCxnOj4M.js","assets/file-metadata-CeeWuSbM.js","assets/dxf_tab_opened-CS1lADdQ.js","assets/ifc_element_entity_attached-DYIYL9Mt.js","assets/entity-repository-DA4aFQYq.js","assets/ifc_element_entity_tab_opened-ChCMgDOV.js","assets/ifc_element_fields_saved-CYgDtLVg.js","assets/command-request-D4luc9fE.js","assets/entity-field-key-BGLzPUMo.js","assets/container-command-Clg2bOvL.js","assets/ifc_element_highlighted-FYP3uVO7.js","assets/ifc-view-repository-BU8Umq2F.js","assets/ifc_element_identified-C8hdTbMW.js","assets/ifc_element_inspected-CayfhQ5S.js","assets/container-format-C_cBZXN-.js","assets/ifc_element_property_sets_completed-CCVrpcSg.js","assets/ifc-labels-DvOzB3zi.js","assets/ifc_element_property_sets_listed-C_cLtL0b.js","assets/ifc_element_property_sets_saved-D4flWeNO.js","assets/ifc-units-CamVcj88.js","assets/ifc_element_selected-rKlTg8Oh.js","assets/ifc_mesh_picked-B5Bb6Sn-.js","assets/ifc_project_name_checked-FZyRx7Z_.js","assets/project-title-Cp_2pQyM.js","assets/ifc_project_title_saved-CChBZHn6.js","assets/ifc_project_units_listed-0VAGPLVO.js","assets/ifc_project_units_saved-iYScNgqi.js","assets/ifc_tab_opened-EAWyehM1.js","assets/ifc_view_found-CzqnsJty.js","assets/inspected_element_identified-8zzs4HcF.js","assets/no-ifc-element-at-click-CEzW-6bh.js"])))=>i.map(i=>d[i]);
+import{n as e}from"./rolldown-runtime-COiEfhsA.js";import{t}from"./preload-helper-BZ1Pz5am.js";import{t as n}from"./event-bus-CCxnOj4M.js";import{t as r}from"./entity-repository-DA4aFQYq.js";import{n as i,r as a}from"./command-request-D4luc9fE.js";import{t as o}from"./container-command-Clg2bOvL.js";import{n as s,t as c}from"./federated-element-9coKTgE-.js";import{t as l}from"./federated-group-D9NUcjPS.js";import{n as u,t as d}from"./xstate.esm-DgcPd8j5.js";import{t as f}from"./etl-32fpJKfx.js";import{t as p}from"./machine-DJmJjJZl.js";import{n as m,r as h}from"./statechart-converter-55GVA_qc.js";import{n as g}from"./on-entity-refresh-requested-BYsss9e1.js";var _=e({saver:()=>v}),v={handles:e=>c(e.id)!==null,async save(e,t){let n={},r=new Map;for(let[e,i]of Object.entries(t)){let t=e.indexOf(`.`);if(t<0){n[e]=i;continue}let a=e.slice(0,t);r.set(a,{...r.get(a),[e.slice(t+1)]:i})}let o=i(s(e)),c=e=>JSON.stringify(e).replaceAll(`'`,`\\u0027`);Object.keys(n).length>0&&await a(`infobim ifc --guid ${i(e)} --ifc-model-path ${o} --update '${c(n)}'`,`org_infobim_federated_element_save`);for(let[t,n]of r)await a(`infobim ifc --guid ${i(e)} --ifc-model-path ${o} --pset ${i(t)} --update '${c(n)}'`,`org_infobim_federated_element_save`)},async refresh(e,t){let n=r.getInstance().find(e),i=n?c(n.group.id):null;if(i===null)throw Error(`The element ${e} is not in a table of the federation.`);await l(i,t)}},y={UNDEFINED:`undefined`,IFC_PROJECT_NAME_CHECKED:`ifc_project_name_checked`,IFC_ELEMENT_FIELDS_SAVED:`ifc_element_fields_saved`,IFC_PROJECT_TITLE_SAVED:`ifc_project_title_saved`,IFC_PROJECT_UNITS_SAVED:`ifc_project_units_saved`,IFC_ELEMENT_PROPERTY_SETS_SAVED:`ifc_element_property_sets_saved`},b=`statechart:
+  name: IfcElementSave
+  description: "Save the changes made to an IFC element in its entity tab: check that the new name of its IfcProject can be the title of the project, then the fields, then the title of the project (read from the name the fields saved), then the units of the IfcProject, then the property sets and quantity sets."
+
+  root state:
+    name: ifc_element_save
+    initial: undefined
+
+    states:
+      - name: undefined
+        label:
+          en: "Undefined"
+          pt-br: "Indefinido"
+        description:
+          en: "Initial state before the changes to the element were saved."
+          pt-br: "Estado inicial antes de as alterações do elemento serem salvas."
+        transitions:
+          - target: ifc_project_name_checked
+            guard: handler.can_transit_to(to_state = IfcElementSaveStatePort.IFC_PROJECT_NAME_CHECKED)
+            action: handler.perform_state_transition(to_state = IfcElementSaveStatePort.IFC_PROJECT_NAME_CHECKED)
+
+      - name: ifc_project_name_checked
+        label:
+          en: "IfcProject Name Checked"
+          pt-br: "Nome do Projeto Conferido"
+        description:
+          en: "The new name of the IfcProject, when the changes carry it, can be the title of the project: it has something in it, and no comma, for \`infobim project --update\` takes its assignments separated by commas. It is checked before anything is saved, so a name that is refused leaves everything as it was."
+          pt-br: "O novo nome do IfcProject, quando as alterações o trazem, pode ser o título do projeto: tem algo escrito e nenhuma vírgula, pois o \`infobim project --update\` separa suas atribuições por vírgulas. É conferido antes de qualquer coisa ser salva, então um nome recusado deixa tudo como estava."
+        transitions:
+          - target: ifc_element_fields_saved
+            guard: handler.can_transit_to(to_state = IfcElementSaveStatePort.IFC_ELEMENT_FIELDS_SAVED)
+            action: handler.perform_state_transition(to_state = IfcElementSaveStatePort.IFC_ELEMENT_FIELDS_SAVED)
+
+      - name: ifc_element_fields_saved
+        label:
+          en: "IFC Element Fields Saved"
+          pt-br: "Campos do Elemento IFC Salvos"
+        description:
+          en: "The changes to the fields that are not of a property set (the facade and the attributes of the class) were saved, as \`ontobdc container --entity <GlobalId> --update\` does; the IfcProject of the project is saved by \`infobim ifc --guid <GlobalId> --ifc-model-path <dataset> --update\` in its descriptor, not in an IFC model."
+          pt-br: "As alterações dos campos que não são de um property set (os da facade e os atributos da classe) foram salvas, como o \`ontobdc container --entity <GlobalId> --update\` faz; o IfcProject do projeto é salvo pelo \`infobim ifc --guid <GlobalId> --ifc-model-path <dataset> --update\` no seu descritor, não em um modelo IFC."
+        transitions:
+          - target: ifc_project_title_saved
+            guard: handler.can_transit_to(to_state = IfcElementSaveStatePort.IFC_PROJECT_TITLE_SAVED)
+            action: handler.perform_state_transition(to_state = IfcElementSaveStatePort.IFC_PROJECT_TITLE_SAVED)
+
+      - name: ifc_project_title_saved
+        label:
+          en: "IfcProject Title Saved"
+          pt-br: "Título do Projeto Salvo"
+        description:
+          en: "The title of the project is the name of its IfcProject as the descriptor of the project holds it, read back after the fields saved it and set by \`infobim project --update 'title=<name>'\`, when the changes carry the name. It comes right after the fields so the title and the name agree whatever happens to the property sets."
+          pt-br: "O título do projeto é o nome do seu IfcProject como o descritor do projeto o guarda, lido de volta depois de os campos o salvarem e definido pelo \`infobim project --update 'title=<nome>'\`, quando as alterações trazem o nome. Vem logo depois dos campos para o título e o nome concordarem aconteça o que acontecer com os property sets."
+        transitions:
+          - target: ifc_project_units_saved
+            guard: handler.can_transit_to(to_state = IfcElementSaveStatePort.IFC_PROJECT_UNITS_SAVED)
+            action: handler.perform_state_transition(to_state = IfcElementSaveStatePort.IFC_PROJECT_UNITS_SAVED)
+
+      - name: ifc_project_units_saved
+        label:
+          en: "IfcProject Units Saved"
+          pt-br: "Unidades do IfcProject Salvas"
+        description:
+          en: "The changes to the units of the IfcProject were saved in its descriptor by \`infobim ifc --guid <GlobalId> --ifc-model-path <dataset> --units --update\`, the units that changed and no other: a type of unit left with no value is not saved, the project has no unit of it. With no change to the units nothing is run."
+          pt-br: "As alterações das unidades do IfcProject foram salvas no seu descritor pelo \`infobim ifc --guid <GlobalId> --ifc-model-path <dataset> --units --update\`, só as unidades que mudaram: um tipo de unidade que ficou sem valor não é salvo, o projeto não tem unidade dele. Sem alteração nas unidades nada é executado."
+        transitions:
+          - target: ifc_element_property_sets_saved
+            guard: handler.can_transit_to(to_state = IfcElementSaveStatePort.IFC_ELEMENT_PROPERTY_SETS_SAVED)
+            action: handler.perform_state_transition(to_state = IfcElementSaveStatePort.IFC_ELEMENT_PROPERTY_SETS_SAVED)
+
+      - name: ifc_element_property_sets_saved
+        label:
+          en: "IFC Element Property Sets Saved"
+          pt-br: "Property Sets do Elemento IFC Salvos"
+        description:
+          en: "The changes to the property sets and quantity sets were saved, one set by \`infobim ifc --guid <GlobalId> --pset <set> --update\` each."
+          pt-br: "As alterações dos property sets e quantity sets foram salvas, um set por \`infobim ifc --guid <GlobalId> --pset <set> --update\` cada."
+        type: final
+`,x=class e{static config(){return m(b)}static sequence(){return h(e.config())}},S=Object.assign({"../../capability/transformation/dwg_tab_opened.ts":()=>t(()=>import(`./dwg_tab_opened-PtgMmjrG.js`),__vite__mapDeps([0,1,2])),"../../capability/transformation/dxf_tab_opened.ts":()=>t(()=>import(`./dxf_tab_opened-CS1lADdQ.js`),__vite__mapDeps([3,1,2])),"../../capability/transformation/ifc_element_entity_attached.ts":()=>t(()=>import(`./ifc_element_entity_attached-DYIYL9Mt.js`),__vite__mapDeps([4,1,5])),"../../capability/transformation/ifc_element_entity_tab_opened.ts":()=>t(()=>import(`./ifc_element_entity_tab_opened-ChCMgDOV.js`),__vite__mapDeps([6,1])),"../../capability/transformation/ifc_element_fields_saved.ts":()=>t(()=>import(`./ifc_element_fields_saved-CYgDtLVg.js`),__vite__mapDeps([7,5,1,8,9,10])),"../../capability/transformation/ifc_element_highlighted.ts":()=>t(()=>import(`./ifc_element_highlighted-FYP3uVO7.js`),__vite__mapDeps([11,12])),"../../capability/transformation/ifc_element_identified.ts":()=>t(()=>import(`./ifc_element_identified-C8hdTbMW.js`),__vite__mapDeps([13,12])),"../../capability/transformation/ifc_element_inspected.ts":()=>t(()=>import(`./ifc_element_inspected-CayfhQ5S.js`),__vite__mapDeps([14,15,8,1])),"../../capability/transformation/ifc_element_property_sets_completed.ts":()=>t(()=>import(`./ifc_element_property_sets_completed-CCVrpcSg.js`),__vite__mapDeps([16,8,1,17])),"../../capability/transformation/ifc_element_property_sets_listed.ts":()=>t(()=>import(`./ifc_element_property_sets_listed-C_cLtL0b.js`),__vite__mapDeps([18,8,1,17])),"../../capability/transformation/ifc_element_property_sets_saved.ts":()=>t(()=>import(`./ifc_element_property_sets_saved-D4flWeNO.js`),__vite__mapDeps([19,5,1,8,9,20,17])),"../../capability/transformation/ifc_element_selected.ts":()=>t(()=>import(`./ifc_element_selected-rKlTg8Oh.js`),__vite__mapDeps([21,1])),"../../capability/transformation/ifc_mesh_picked.ts":()=>t(()=>import(`./ifc_mesh_picked-B5Bb6Sn-.js`),__vite__mapDeps([22,12])),"../../capability/transformation/ifc_project_name_checked.ts":()=>t(()=>import(`./ifc_project_name_checked-FZyRx7Z_.js`),__vite__mapDeps([23,5,1,24])),"../../capability/transformation/ifc_project_title_saved.ts":()=>t(()=>import(`./ifc_project_title_saved-CChBZHn6.js`),__vite__mapDeps([25,15,5,1,8,24])),"../../capability/transformation/ifc_project_units_listed.ts":()=>t(()=>import(`./ifc_project_units_listed-0VAGPLVO.js`),__vite__mapDeps([26,8,1,20,17])),"../../capability/transformation/ifc_project_units_saved.ts":()=>t(()=>import(`./ifc_project_units_saved-iYScNgqi.js`),__vite__mapDeps([27,5,1,8,9,20,17])),"../../capability/transformation/ifc_tab_opened.ts":()=>t(()=>import(`./ifc_tab_opened-EAWyehM1.js`),__vite__mapDeps([28,1,2])),"../../capability/transformation/ifc_view_found.ts":()=>t(()=>import(`./ifc_view_found-CzqnsJty.js`),__vite__mapDeps([29,12])),"../../capability/transformation/inspected_element_identified.ts":()=>t(()=>import(`./inspected_element_identified-8zzs4HcF.js`),__vite__mapDeps([30,5,1,12,31]))}),C=`IfcElementSaveStatePort`,w=e=>{let[t,n]=e.split(`.`),r=y[n];if(t!==C||r===void 0)throw Error(`Unknown state constant: ${e}`);return r},T=class e{request;etl;static NAME=`ifc_element_save`;static CAPABILITY_ID_PREFIX=`org.infobim.plugin.capability.transformation.target.`;static FINAL_STATE=y.IFC_ELEMENT_PROPERTY_SETS_SAVED;active=y.UNDEFINED;constructor(e,t=new f){this.request=e,this.etl=t}canTransitTo(e){let t=x.sequence();return t[t.indexOf(this.active)+1]===e}performStateTransition(e){this.active=e}async execute(){let t=crypto.randomUUID(),n=x.config(),r=x.sequence(),i=e=>{let t=w(e.params.to_state);if(e.type===`handler.can_transit_to`)return()=>this.canTransitTo(t)!==e.negated;if(e.type===`handler.perform_state_transition`)return()=>this.performStateTransition(t);throw Error(`Unknown statechart call: ${e.type}`)},a=d({id:n.id,initial:n.initial,states:Object.fromEntries(Object.entries(n.states).map(([e,t])=>[e,{...t.type?{type:t.type}:{},meta:t.meta,...t.on?{on:{STEP:t.on.STEP.map(e=>({target:e.target,...e.guard?{guard:i(e.guard)}:{},...e.actions?{actions:e.actions.map(e=>i(e))}:{}}))}}:{}}]))}),o=u(a);o.start();try{for(;o.getSnapshot().status!==`done`;){let e=String(o.getSnapshot().value),n=r[r.indexOf(e)+1];if(n===void 0)throw Error(`The statechart has no state after ${e}.`);if(await this.runCapability(t,n),o.send({type:`STEP`}),String(o.getSnapshot().value)===e)throw Error(`The statechart stayed in ${e} after the capability of ${n} ran.`)}}finally{o.stop(),this.etl.clear(e.NAME,t)}return this.active}async runCapability(t,n){let r=`${e.CAPABILITY_ID_PREFIX}${n}`;await new(await(this.capabilityFor(r)))().execute({requestId:t,state:n,etl:this.etl,parameters:{id:this.request.id,changes:JSON.stringify(this.request.changes)}})}async capabilityFor(e){for(let t of Object.values(S))for(let n of Object.values(await t())){let t=n?.METADATA;if(typeof n==`function`&&t?.id===e)return n}throw Error(`IFC element save capability not found: ${e}`)}},E=e({saver:()=>A}),D=`IfcElement`,O=`IfcProject`,k=e=>e.type===O&&e.fields.some(e=>e.name===`ifc_class`),A={handles:(e,t)=>t.type===D&&c(e.id)===null||k(t),async save(e,t){await new T({id:e,changes:t}).execute()},async refresh(e){let t=r.getInstance().find(e);if(!t)throw Error(`The element ${e} is not in the repository of entities.`);await new p({item:t.group.id,globalId:e}).execute()}},j=Object.assign({"/addon/org.infobim/ddock/plugin/save/federated-element.ts":_,"/addon/org.infobim/ddock/plugin/save/ifc-element.ts":E});function M(e,t){return Object.values(j).flatMap(e=>e.saver?[e.saver]:[]).find(n=>n.handles(e,t))}var N=`presentation.entity.save.requested`,P=`container_on_entity_save_requested`,F=class{static METADATA={id:P,logical_component:`container`,description:`Saves the changes made to an entity of the container.`,arguments:[{listen:[N],valued:!0,parameter:`id`,description:`Global id of the entity whose changes must be saved.`,type:`str`}]};request;constructor(e){this.request=e.payload}async run(){let e=this.request?.id,t=this.request?.changes;if(!e)throw Error(`The save request carries no entity id.`);if(!t||Object.keys(t).length===0)throw Error(`The save request carries no changes.`);let s=JSON.stringify(t).replaceAll(`'`,`\\u0027`),c=r.getInstance().find(e),l=c?M(c.group,c.item):void 0;try{l?await l.save(e,t,P):await a(`${o} ${i(e)} --update '${s}'`,P)}catch(t){n.publish(`presentation.entity.save.failed`,P,{id:e,message:t instanceof Error?t.message:String(t)});return}n.publish(`presentation.entity.saved`,P,{id:e,changed:Object.keys(t)});try{l?await l.refresh(e,P):await g(e,P)}catch(t){n.publish(`presentation.entity.refresh.failed`,P,{id:e,message:t instanceof Error?t.message:String(t)})}}};export{F as OnEntitySaveRequested};

@@ -1,0 +1,1 @@
+import{a as e}from"./container-origin-DKBzZ7pc.js";import{o as t,r as n}from"./container-format-C_cBZXN-.js";var r=`.__ontobdc__/ro-crate-metadata.json`;async function i(i){let a=await e.of(i).text(r);return t(n(a))}export{i as t};
