@@ -1,0 +1,1 @@
+export{t as default,n as resultTitle}from"./result-Cd_k3mCc.js";

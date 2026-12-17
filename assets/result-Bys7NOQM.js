@@ -1,1 +1,0 @@
-export{t as default,n as resultTitle}from"./result-DfthGg6j.js";
