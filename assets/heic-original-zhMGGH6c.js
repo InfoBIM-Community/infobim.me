@@ -1,1 +1,0 @@
-import{t as e}from"./heic-convert-NkrQO9sw.js";import{t}from"./file-panel-B09XINS1.js";var n=t({prefix:`heic-original`,className:`image-panel`,closedEvent:`presentation.main.heic_original.closed`,render:async(t,n)=>{let r=URL.createObjectURL(await e(t)),i=document.createElement(`img`);return i.alt=t.name,i.src=r,n.appendChild(i),()=>URL.revokeObjectURL(r)}});export{n as default};

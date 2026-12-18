@@ -1,0 +1,67 @@
+const __vite__mapDeps=(i,m=__vite__mapDeps,d=(m.f||(m.f=["assets/drawing_federated-BZtfmlZr.js","assets/command-request-D4luc9fE.js","assets/event-bus-CCxnOj4M.js","assets/drawing_file_chosen-CtrHg4Rm.js","assets/paper-drawing-CHq8NuNH.js","assets/pdf-pages-DnY_h-Cj.js","assets/preload-helper-BZ1Pz5am.js","assets/i18n-CaGlwBrs.js","assets/config-DAzzgWjt.js","assets/browser-tmivFPXG.js","assets/container-documents-Dbz7D3SJ.js","assets/container-origin-B8SwGngE.js","assets/rolldown-runtime-COiEfhsA.js","assets/remote-container-repository-5PMdwz5q.js","assets/person-headers-DDc46j5H.js","assets/access-token-xtx0hssz.js","assets/container-format-C_cBZXN-.js","assets/N3Parser-B_R4JZXu.js","assets/document-picker-C_DUCDAc.js","assets/container-repository-Cg9Ob9hD.js","assets/file-thumbnails-T9X0aDVX.js","assets/alternative-files-xzJgqjyf.js","assets/document-iri-DR7QyOl0.js","assets/heic-convert-NkrQO9sw.js","assets/view-toggle-CGeMhJwp.js","assets/port-Dz-vQWRo.js","assets/drawing_placement_chosen-Bu80fwiu.js","assets/federated-storeys-D1gVqjeO.js","assets/drawings_listed-DMNFgfLD.js","assets/container-command-Clg2bOvL.js","assets/dwg_tab_opened-PtgMmjrG.js","assets/file-metadata-CeeWuSbM.js","assets/dxf_tab_opened-CS1lADdQ.js","assets/ifc_element_entity_attached-DYIYL9Mt.js","assets/entity-repository-DA4aFQYq.js","assets/ifc_element_entity_tab_opened-ChCMgDOV.js","assets/ifc_element_fields_saved-Bu40jUJa.js","assets/entity-field-key-BGLzPUMo.js","assets/ifc_element_highlighted-Dw7mwTPx.js","assets/ifc-view-repository-DVhPPnlL.js","assets/ifc_element_identified-CO9JKTpT.js","assets/ifc_element_inspected-CAP0gc8I.js","assets/ifc_element_property_sets_completed-CCVrpcSg.js","assets/ifc-labels-DvOzB3zi.js","assets/ifc_element_property_sets_listed-CdPzU4xC.js","assets/ifc_element_property_sets_saved-D4flWeNO.js","assets/ifc-units-CamVcj88.js","assets/ifc_element_selected-rKlTg8Oh.js","assets/ifc_mesh_picked-ANNLPrFS.js","assets/ifc_project_name_checked-FZyRx7Z_.js","assets/project-title-Cp_2pQyM.js","assets/ifc_project_title_saved-CChBZHn6.js","assets/ifc_project_units_listed-0VAGPLVO.js","assets/ifc_project_units_saved-iYScNgqi.js","assets/ifc_tab_opened-EAWyehM1.js","assets/ifc_view_found-CX7h1Rvi.js","assets/inspected_element_identified-5btCzZu9.js","assets/no-ifc-element-at-click-CEzW-6bh.js"])))=>i.map(i=>d[i]);
+import{t as e}from"./preload-helper-BZ1Pz5am.js";import{s as t}from"./i18n-CaGlwBrs.js";import{t as n}from"./notice-BvI9m5w-.js";import{t as r}from"./command-request-D4luc9fE.js";import{t as i}from"./port-Dz-vQWRo.js";import{n as a,t as o}from"./xstate.esm-DgcPd8j5.js";import{t as s}from"./etl-32fpJKfx.js";import{n as c,r as l}from"./statechart-converter-55GVA_qc.js";var u={UNDEFINED:`undefined`,DRAWING_FILE_CHOSEN:`drawing_file_chosen`,DRAWING_PLACEMENT_CHOSEN:`drawing_placement_chosen`,DRAWING_FEDERATED:`drawing_federated`,DRAWINGS_LISTED:`drawings_listed`},d=`statechart:
+  name: DrawingAdd
+  description: "Add a PDF or an image of the project as a drawing: the person chooses the file, then the storey, the page and the scale, the page is put in the federation as a layout of a DXF is, an annotation in the storey that refers to the file (\`infobim drawing --federate-paper\`), and the container is inspected again so that the Drawings of the Data Environment list it."
+
+  root state:
+    name: drawing_add
+    initial: undefined
+
+    states:
+      - name: undefined
+        label:
+          en: "Undefined"
+          pt-br: "Indefinido"
+        description:
+          en: "Initial state before the file was chosen."
+          pt-br: "Estado inicial antes de o arquivo ser escolhido."
+        transitions:
+          - target: drawing_file_chosen
+            guard: handler.can_transit_to(to_state = DrawingAddStatePort.DRAWING_FILE_CHOSEN)
+            action: handler.perform_state_transition(to_state = DrawingAddStatePort.DRAWING_FILE_CHOSEN)
+
+      - name: drawing_file_chosen
+        label:
+          en: "Drawing File Chosen"
+          pt-br: "Arquivo do Desenho Escolhido"
+        description:
+          en: "The person chose a PDF or an image of the container in the file chooser. Closing the chooser gives the adding up."
+          pt-br: "A pessoa escolheu um PDF ou uma imagem do contêiner no seletor de arquivos. Fechar o seletor desiste de adicionar."
+        transitions:
+          - target: drawing_placement_chosen
+            guard: handler.can_transit_to(to_state = DrawingAddStatePort.DRAWING_PLACEMENT_CHOSEN)
+            action: handler.perform_state_transition(to_state = DrawingAddStatePort.DRAWING_PLACEMENT_CHOSEN)
+
+      - name: drawing_placement_chosen
+        label:
+          en: "Drawing Placement Chosen"
+          pt-br: "Posição do Desenho Escolhida"
+        description:
+          en: "The person gave the storey of the federation, the page of the PDF that is the drawing (an image has one), the scale it was drawn at and, for an image, its resolution, and confirmed. The size of the paper was read from the file. Cancelling the form gives the adding up."
+          pt-br: "A pessoa disse o pavimento da federação, a página do PDF que é o desenho (a imagem tem uma), a escala em que foi desenhado e, para uma imagem, sua resolução, e confirmou. O tamanho do papel foi lido do arquivo. Cancelar o formulário desiste de adicionar."
+        transitions:
+          - target: drawing_federated
+            guard: handler.can_transit_to(to_state = DrawingAddStatePort.DRAWING_FEDERATED)
+            action: handler.perform_state_transition(to_state = DrawingAddStatePort.DRAWING_FEDERATED)
+
+      - name: drawing_federated
+        label:
+          en: "Drawing Federated"
+          pt-br: "Desenho Federado"
+        description:
+          en: "The page is in the federation as a drawing, as \`infobim drawing --view <file> --federate-paper <title> --storey <GlobalId> --page <page> --scale 1:<scale> --paper-width <mm> --paper-height <mm>\` puts it: an annotation in the storey that refers to the file and the page, the same as a layout of a DXF, which the 3D view draws."
+          pt-br: "A página está na federação como desenho, como o \`infobim drawing --view <arquivo> --federate-paper <título> --storey <GlobalId> --page <página> --scale 1:<escala> --paper-width <mm> --paper-height <mm>\` a põe: uma anotação no pavimento que refere o arquivo e a página, igual a um layout de DXF, que a vista 3D desenha."
+        transitions:
+          - target: drawings_listed
+            guard: handler.can_transit_to(to_state = DrawingAddStatePort.DRAWINGS_LISTED)
+            action: handler.perform_state_transition(to_state = DrawingAddStatePort.DRAWINGS_LISTED)
+
+      - name: drawings_listed
+        label:
+          en: "Drawings Listed"
+          pt-br: "Desenhos Listados"
+        description:
+          en: "The container was inspected again, which makes the Drawings of the Data Environment list the new drawing."
+          pt-br: "O contêiner foi inspecionado de novo, o que faz os Desenhos do Ambiente de Dados listarem o novo desenho."
+        type: final
+`,f=class e{static config(){return c(d)}static sequence(){return l(e.config())}},p=Object.assign({"../../capability/transformation/drawing_federated.ts":()=>e(()=>import(`./drawing_federated-BZtfmlZr.js`),__vite__mapDeps([0,1,2])),"../../capability/transformation/drawing_file_chosen.ts":()=>e(()=>import(`./drawing_file_chosen-CtrHg4Rm.js`),__vite__mapDeps([3,4,5,6,7,2,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25])),"../../capability/transformation/drawing_placement_chosen.ts":()=>e(()=>import(`./drawing_placement_chosen-Bu80fwiu.js`),__vite__mapDeps([26,7,2,8,9,19,11,12,13,14,15,27,17,4,5,6,25])),"../../capability/transformation/drawings_listed.ts":()=>e(()=>import(`./drawings_listed-DMNFgfLD.js`),__vite__mapDeps([28,1,2,29])),"../../capability/transformation/dwg_tab_opened.ts":()=>e(()=>import(`./dwg_tab_opened-PtgMmjrG.js`),__vite__mapDeps([30,2,31])),"../../capability/transformation/dxf_tab_opened.ts":()=>e(()=>import(`./dxf_tab_opened-CS1lADdQ.js`),__vite__mapDeps([32,2,31])),"../../capability/transformation/ifc_element_entity_attached.ts":()=>e(()=>import(`./ifc_element_entity_attached-DYIYL9Mt.js`),__vite__mapDeps([33,2,34])),"../../capability/transformation/ifc_element_entity_tab_opened.ts":()=>e(()=>import(`./ifc_element_entity_tab_opened-ChCMgDOV.js`),__vite__mapDeps([35,2])),"../../capability/transformation/ifc_element_fields_saved.ts":()=>e(()=>import(`./ifc_element_fields_saved-Bu40jUJa.js`),__vite__mapDeps([36,34,2,1,29,37])),"../../capability/transformation/ifc_element_highlighted.ts":()=>e(()=>import(`./ifc_element_highlighted-Dw7mwTPx.js`),__vite__mapDeps([38,39])),"../../capability/transformation/ifc_element_identified.ts":()=>e(()=>import(`./ifc_element_identified-CO9JKTpT.js`),__vite__mapDeps([40,39])),"../../capability/transformation/ifc_element_inspected.ts":()=>e(()=>import(`./ifc_element_inspected-CAP0gc8I.js`),__vite__mapDeps([41,16,1,2,39])),"../../capability/transformation/ifc_element_property_sets_completed.ts":()=>e(()=>import(`./ifc_element_property_sets_completed-CCVrpcSg.js`),__vite__mapDeps([42,1,2,43])),"../../capability/transformation/ifc_element_property_sets_listed.ts":()=>e(()=>import(`./ifc_element_property_sets_listed-CdPzU4xC.js`),__vite__mapDeps([44,1,2,39,43])),"../../capability/transformation/ifc_element_property_sets_saved.ts":()=>e(()=>import(`./ifc_element_property_sets_saved-D4flWeNO.js`),__vite__mapDeps([45,34,2,1,37,46,43])),"../../capability/transformation/ifc_element_selected.ts":()=>e(()=>import(`./ifc_element_selected-rKlTg8Oh.js`),__vite__mapDeps([47,2])),"../../capability/transformation/ifc_mesh_picked.ts":()=>e(()=>import(`./ifc_mesh_picked-ANNLPrFS.js`),__vite__mapDeps([48,39])),"../../capability/transformation/ifc_project_name_checked.ts":()=>e(()=>import(`./ifc_project_name_checked-FZyRx7Z_.js`),__vite__mapDeps([49,34,2,50])),"../../capability/transformation/ifc_project_title_saved.ts":()=>e(()=>import(`./ifc_project_title_saved-CChBZHn6.js`),__vite__mapDeps([51,16,34,2,1,50])),"../../capability/transformation/ifc_project_units_listed.ts":()=>e(()=>import(`./ifc_project_units_listed-0VAGPLVO.js`),__vite__mapDeps([52,1,2,46,43])),"../../capability/transformation/ifc_project_units_saved.ts":()=>e(()=>import(`./ifc_project_units_saved-iYScNgqi.js`),__vite__mapDeps([53,34,2,1,37,46,43])),"../../capability/transformation/ifc_tab_opened.ts":()=>e(()=>import(`./ifc_tab_opened-EAWyehM1.js`),__vite__mapDeps([54,2,31])),"../../capability/transformation/ifc_view_found.ts":()=>e(()=>import(`./ifc_view_found-CX7h1Rvi.js`),__vite__mapDeps([55,39])),"../../capability/transformation/inspected_element_identified.ts":()=>e(()=>import(`./inspected_element_identified-5btCzZu9.js`),__vite__mapDeps([56,34,2,39,57]))}),m=`DrawingAddStatePort`,h=e=>{let[t,n]=e.split(`.`),r=u[n];if(t!==m||r===void 0)throw Error(`Unknown state constant: ${e}`);return r},g=class e{etl;static NAME=`drawing_add`;static CAPABILITY_ID_PREFIX=`org.infobim.plugin.capability.transformation.target.`;static FINAL_STATE=u.DRAWINGS_LISTED;active=u.UNDEFINED;constructor(e=new s){this.etl=e}canTransitTo(e){let t=f.sequence();return t[t.indexOf(this.active)+1]===e}performStateTransition(e){this.active=e}async execute(){let t=crypto.randomUUID(),n=f.config(),r=f.sequence(),i=e=>{let t=h(e.params.to_state);if(e.type===`handler.can_transit_to`)return()=>this.canTransitTo(t)!==e.negated;if(e.type===`handler.perform_state_transition`)return()=>this.performStateTransition(t);throw Error(`Unknown statechart call: ${e.type}`)},s=o({id:n.id,initial:n.initial,states:Object.fromEntries(Object.entries(n.states).map(([e,t])=>[e,{...t.type?{type:t.type}:{},meta:t.meta,...t.on?{on:{STEP:t.on.STEP.map(e=>({target:e.target,...e.guard?{guard:i(e.guard)}:{},...e.actions?{actions:e.actions.map(e=>i(e))}:{}}))}}:{}}]))}),c=a(s);c.start();try{for(;c.getSnapshot().status!==`done`;){let e=String(c.getSnapshot().value),n=r[r.indexOf(e)+1];if(n===void 0)throw Error(`The statechart has no state after ${e}.`);if(await this.runCapability(t,n),c.send({type:`STEP`}),String(c.getSnapshot().value)===e)throw Error(`The statechart stayed in ${e} after the capability of ${n} ran.`)}}finally{c.stop(),this.etl.clear(e.NAME,t)}return this.active}async runCapability(t,n){let r=`${e.CAPABILITY_ID_PREFIX}${n}`;await new(await(this.capabilityFor(r)))().execute({requestId:t,state:n,etl:this.etl,parameters:{}})}async capabilityFor(e){for(let t of Object.values(p))for(let n of Object.values(await t())){let t=n?.METADATA;if(typeof n==`function`&&t?.id===e)return n}throw Error(`Drawing add capability not found: ${e}`)}},_=`presentation.data_environment.drawing.add.requested`,v=`org_infobim_on_drawing_add_requested`,y=class{static METADATA={id:v,logical_component:`org_infobim`,description:`Adds a PDF or an image of the container as a drawing, when the person chose Add as drawing in the menu of the Drawings of the Data Environment: they choose the file, then the storey, the page and the scale, and the page is put in the federation as a layout of a DXF is.`,arguments:[{listen:[_],valued:!1,description:`The person asked to add a PDF as a drawing.`,type:`str`}]};run(){this.add()}async add(){try{await new g().execute(),n(t(`drawing.add.done`),`info`)}catch(e){if(e instanceof i)return;n(t(`drawing.add.failed`,{message:r(e)}),`error`)}}};export{y as OnDrawingAddRequested};
