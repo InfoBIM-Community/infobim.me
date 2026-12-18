@@ -1,0 +1,1 @@
+var e=class e{static instance=null;views=new Map;static getInstance(){return e.instance??=new e,e.instance}register(e,t,n){let r={item:e,view:t,pins:n};return this.views.set(e,r),()=>{this.views.get(e)===r&&this.views.delete(e)}}get(e){return this.views.get(e)?.view}modelOf(e,t){return this.views.get(e)?.view.modelOf(t)??e}all(){return[...this.views.values()]}};export{e as t};
