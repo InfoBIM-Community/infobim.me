@@ -1,0 +1,1 @@
+export{t as default}from"./data-environment-A8Iluq3H.js";

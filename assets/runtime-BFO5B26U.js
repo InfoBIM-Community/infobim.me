@@ -1,1 +1,0 @@
-import{t as e}from"./config-DAzzgWjt.js";var t=[`browser`,`server`],n=class n{static mode(){let n=e.text(`override.runtime`);if(!t.includes(n))throw Error(`The config has "${n}" at "override.runtime", which is not one of: ${t.join(`, `)}.`);return n}static isServer(){return n.mode()===`server`}};export{n as t};
