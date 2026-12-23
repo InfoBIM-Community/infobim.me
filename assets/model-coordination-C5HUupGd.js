@@ -1,0 +1,1 @@
+export{t as default}from"./model-coordination-C7zr80q1.js";

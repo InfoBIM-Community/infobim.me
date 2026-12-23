@@ -1,0 +1,1 @@
+function e(e,t){let n=e.etl.read(`tool_turn`,e.requestId,t);if(!n)throw Error(`The turn has no ${t}.`);return n.result}var t=t=>e(t,`dependencies`),n=t=>e(t,`conversation`);export{t as n,n as t};
