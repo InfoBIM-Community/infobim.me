@@ -1,0 +1,1 @@
+var e=class{static LANGUAGE_KEY=`language`};export{e as t};
