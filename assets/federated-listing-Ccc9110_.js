@@ -1,1 +1,0 @@
-import{r as e}from"./command-request-D4luc9fE.js";var t=`infobim project --federated`;async function n(n){let r=(await e(t,n)).stdout.content?.elements;if(!Array.isArray(r))throw Error(`The listing of the federated elements carries no elements.`);return r}export{n as t};

@@ -1,0 +1,1 @@
+var e=`/assets/ort-wasm-simd-threaded.asyncify-C87S2c-s.mjs`;export{e as default};

@@ -1,0 +1,1 @@
+var e=class extends Error{constructor(){super(`The person gave up creating the place.`),this.name=`FederationPlaceAddCancelledError`}};export{e as t};

@@ -1,0 +1,1 @@
+import{c as e}from"./i18n-YYUM-QYu.js";function t(t){let n=e(t);return e=>e.replace(/\{(\w+)\}/g,(t,r)=>{let i=n[r];if(i===void 0)throw Error(`The usage ontology writes {${r}}, which is not a form of the word for a container: ${e}`);return i})}export{t};
