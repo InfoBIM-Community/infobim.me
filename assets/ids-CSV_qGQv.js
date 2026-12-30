@@ -1,0 +1,1 @@
+import{t as e}from"./file-panel-JG11XX2U.js";import{t}from"./rule-editor-CI-6tTiE.js";var n=e({prefix:`ids`,className:`rules-panel`,closedEvent:`presentation.main.ids.closed`,render:async(e,n,r)=>{let i=t(r);return n.append(i.element),()=>i.dispose()}});export{n as default};

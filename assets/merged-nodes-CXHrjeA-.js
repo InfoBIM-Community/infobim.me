@@ -1,1 +1,0 @@
-var e=new Map,t={remember:(t,n)=>{e.set(t,n)},of:t=>e.get(t)??null};export{t};

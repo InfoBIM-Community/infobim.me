@@ -1,0 +1,1 @@
+var e=class extends Error{constructor(){super(`The person gave up creating the drawing sheet.`),this.name=`DrawingSheetAddCancelledError`}};export{e as t};
