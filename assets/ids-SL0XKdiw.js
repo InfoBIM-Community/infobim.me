@@ -1,1 +1,0 @@
-import{t as e}from"./file-panel-DDRDdDP4.js";import{t}from"./rule-editor-BLgsji74.js";var n=e({prefix:`ids`,className:`rules-panel`,closedEvent:`presentation.main.ids.closed`,render:async(e,n,r)=>{let i=t(r);return n.append(i.element),()=>i.dispose()}});export{n as default};

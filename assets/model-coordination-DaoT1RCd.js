@@ -1,1 +1,0 @@
-export{t as default}from"./model-coordination-Bilx3APr.js";
